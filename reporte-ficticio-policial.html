@@ -1,0 +1,1689 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>REPORTE-SCARLET STACK STUDIO</title>
+  <style>
+    :root {
+      --paper: #fbf7ef;
+      --ink: #171316;
+      --muted: #746b70;
+      --line: #decfbd;
+      --panel: rgba(255, 250, 242, 0.9);
+      --accent: #c1122f;
+      --navy: #161116;
+      --gold: #f4b64a;
+      --shadow: 0 28px 80px rgba(22, 17, 22, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Bahnschrift", "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(193, 18, 47, 0.36), transparent 30%),
+        radial-gradient(circle at 86% 10%, rgba(244, 182, 74, 0.2), transparent 28%),
+        radial-gradient(circle at 50% 100%, rgba(87, 24, 69, 0.2), transparent 36%),
+        linear-gradient(135deg, #130f13 0%, #2a111a 44%, #0f1117 100%);
+      padding: 34px;
+    }
+
+    .report {
+      position: relative;
+      max-width: 1050px;
+      margin: 0 auto;
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(251, 247, 239, 0.96), rgba(251, 247, 239, 0.96)),
+        repeating-linear-gradient(0deg, transparent 0 31px, rgba(193, 18, 47, 0.032) 31px 32px);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .report::before {
+      content: "SCARLET STACK";
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      z-index: 0;
+      transform: translate(-50%, -50%) rotate(-24deg);
+      color: rgba(193, 18, 47, 0.065);
+      font-size: clamp(58px, 12vw, 150px);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      pointer-events: none;
+    }
+
+    .top-band {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      padding: 34px 38px 26px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 82% 12%, rgba(244, 182, 74, 0.18), transparent 26%),
+        linear-gradient(115deg, #161116 0%, #3a101b 52%, #161116 100%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.08) 0 2px, transparent 2px 10px);
+      border-bottom: 5px solid var(--accent);
+    }
+
+    .agency-kicker {
+      margin: 0 0 8px;
+      color: #f4c86b;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 5vw, 54px);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    .section-title,
+    .identity-name,
+    .family-name,
+    .tab-panel-title {
+      font-family: "Bahnschrift SemiBold", "Bahnschrift", "Segoe UI", Tahoma, sans-serif;
+    }
+
+    .subtitle,
+    .case-stamp,
+    .identity-meta,
+    .status-pill,
+    .view-switch-note,
+    .view-button,
+    .label,
+    .family-meta,
+    .source-chip,
+    .family-note,
+    .tab-controls label,
+    .tab-panel-meta,
+    .document-link,
+    .payment-card,
+    .notice,
+    .footer {
+      font-family: "Bahnschrift", "Segoe UI", Tahoma, sans-serif;
+    }
+
+    .subtitle {
+      max-width: 690px;
+      margin: 14px 0 0;
+      color: rgba(255, 255, 255, 0.76);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .case-stamp {
+      align-self: start;
+      min-width: 230px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+
+    .case-stamp strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #fff;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .case-stamp span {
+      display: block;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 26px;
+      padding: 32px 38px 38px;
+    }
+
+    .profile-card,
+    .section,
+    .notice {
+      border: 1px solid rgba(207, 198, 180, 0.9);
+      border-radius: 22px;
+      background: var(--panel);
+      box-shadow: 0 16px 40px rgba(21, 42, 64, 0.08);
+      backdrop-filter: blur(8px);
+    }
+
+    .profile-card {
+      padding: 18px;
+    }
+
+    .photo-frame {
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+    }
+
+    .photo-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 12px;
+      filter: saturate(0.88) contrast(1.04);
+    }
+
+    .identity-name {
+      margin: 18px 0 8px;
+      font-size: 26px;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .identity-meta {
+      margin: 0;
+      color: var(--muted);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--accent);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .status-pill::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #f2d36b;
+      box-shadow: 0 0 0 4px rgba(242, 211, 107, 0.18);
+    }
+
+    .main-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .view-switch {
+      position: sticky;
+      top: 14px;
+      z-index: 4;
+      display: grid;
+      gap: 12px;
+      padding: 16px;
+      border: 1px solid rgba(207, 198, 180, 0.9);
+      border-radius: 22px;
+      background: rgba(255, 252, 244, 0.94);
+      box-shadow: 0 16px 40px rgba(21, 42, 64, 0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    .view-switch-title {
+      margin: 0;
+      color: var(--navy);
+      font-size: 17px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .view-switch-note {
+      margin: -4px 0 0;
+      color: var(--muted);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .view-actions {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .view-button {
+      border: 1px solid rgba(207, 198, 180, 0.9);
+      border-radius: 999px;
+      padding: 10px 12px;
+      color: var(--navy);
+      background: rgba(255, 255, 255, 0.72);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+    }
+
+    .view-button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(176, 138, 60, 0.85);
+      background: rgba(255, 248, 225, 0.82);
+    }
+
+    .view-button.active {
+      color: #fff;
+      border-color: var(--navy);
+      background: var(--navy);
+      box-shadow: 0 10px 22px rgba(21, 42, 64, 0.18);
+    }
+
+    .main-grid[data-view="resumen"] > .section:not([data-view~="resumen"]),
+    .main-grid[data-view="familia"] > .section:not([data-view~="familia"]),
+    .main-grid[data-view="documentos"] > .section:not([data-view~="documentos"]),
+    .main-grid[data-view="contacto"] > .section:not([data-view~="contacto"]),
+    .main-grid[data-view="bd"] > .section:not([data-view~="bd"]) {
+      display: none;
+    }
+
+    .section {
+      padding: 22px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 16px;
+      color: var(--navy);
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 34px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--gold);
+    }
+
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      min-height: 74px;
+      padding: 13px 14px;
+      border: 1px solid rgba(207, 198, 180, 0.75);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .field.wide {
+      grid-column: 1 / -1;
+    }
+
+    .label {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--muted);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .value {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.28;
+    }
+
+    .family-summary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .family-card {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 14px;
+      border: 1px solid rgba(207, 198, 180, 0.78);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .family-card.primary {
+      grid-column: 1 / -1;
+      border-color: rgba(176, 138, 60, 0.56);
+      background: rgba(255, 248, 225, 0.7);
+    }
+
+    .family-photo {
+      width: 74px;
+      height: 96px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      object-fit: cover;
+    }
+
+    .family-info {
+      min-width: 0;
+    }
+
+    .relationship {
+      display: inline-flex;
+      margin-bottom: 8px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--navy);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .family-name {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .family-meta {
+      color: var(--muted);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .source-chip {
+      display: inline-flex;
+      margin-top: 8px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: #5f2020;
+      background: rgba(141, 31, 31, 0.08);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .family-note {
+      grid-column: 1 / -1;
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .document-tabs {
+      display: grid;
+      gap: 14px;
+    }
+
+    .document-tabs input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .tab-controls {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .tab-controls label {
+      display: block;
+      padding: 12px 14px;
+      border: 1px solid rgba(207, 198, 180, 0.9);
+      border-radius: 16px;
+      color: var(--navy);
+      background: rgba(255, 255, 255, 0.64);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-align: center;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .tab-controls label:hover {
+      transform: translateY(-1px);
+      border-color: rgba(176, 138, 60, 0.85);
+      background: rgba(255, 248, 225, 0.78);
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 18px;
+      border: 1px solid rgba(207, 198, 180, 0.9);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.58);
+    }
+
+    .tab-panel-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .tab-panel-title {
+      margin: 0 0 6px;
+      color: var(--navy);
+      font-size: 22px;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .tab-panel-meta {
+      margin: 0;
+      color: var(--muted);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .document-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 138px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: #fff;
+      background: var(--navy);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .document-preview {
+      width: 100%;
+      max-height: 840px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      object-fit: contain;
+      box-shadow: 0 18px 40px rgba(21, 42, 64, 0.1);
+    }
+
+    #tab-aj:checked ~ .tab-controls label[for="tab-aj"],
+    #tab-ap:checked ~ .tab-controls label[for="tab-ap"],
+    #tab-apl:checked ~ .tab-controls label[for="tab-apl"],
+    #tab-c4:checked ~ .tab-controls label[for="tab-c4"] {
+      color: #fff;
+      border-color: var(--navy);
+      background: var(--navy);
+      box-shadow: 0 12px 24px rgba(21, 42, 64, 0.18);
+    }
+
+    #tab-aj:checked ~ .tab-panels #panel-aj,
+    #tab-ap:checked ~ .tab-panels #panel-ap,
+    #tab-apl:checked ~ .tab-panels #panel-apl,
+    #tab-c4:checked ~ .tab-panels #panel-c4 {
+      display: block;
+    }
+
+    .card-query-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .payment-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 150px;
+      padding: 18px;
+      border-radius: 20px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 88% 14%, rgba(255, 255, 255, 0.22), transparent 26%),
+        linear-gradient(135deg, #171316, #7a1023 58%, #231018);
+      box-shadow: 0 16px 34px rgba(21, 42, 64, 0.18);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+
+    .payment-card::after {
+      content: "VISA";
+      position: absolute;
+      right: 18px;
+      bottom: 14px;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+    }
+
+    .payment-card .card-label {
+      display: block;
+      margin-bottom: 24px;
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .payment-card .card-number {
+      display: block;
+      margin-bottom: 16px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .payment-card .card-meta {
+      display: block;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.6;
+      text-transform: uppercase;
+    }
+
+    .notice {
+      padding: 18px 20px;
+      border-color: rgba(141, 31, 31, 0.28);
+      color: #5f2020;
+      background: rgba(255, 239, 230, 0.72);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .footer {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px 38px 30px;
+      color: var(--muted);
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      font-size: 12px;
+    }
+
+    .print-button {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 5;
+      border: 0;
+      border-radius: 999px;
+      padding: 13px 18px;
+      color: #fff;
+      background: var(--navy);
+      box-shadow: 0 12px 26px rgba(21, 42, 64, 0.24);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    @media (max-width: 840px) {
+      body {
+        padding: 16px;
+      }
+
+      .top-band,
+      .content {
+        grid-template-columns: 1fr;
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+
+      .case-stamp {
+        min-width: 0;
+      }
+
+      .data-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .family-summary {
+        grid-template-columns: 1fr;
+      }
+
+      .tab-controls,
+      .tab-panel-header {
+        grid-template-columns: 1fr;
+      }
+
+      .view-switch {
+        position: static;
+      }
+
+      .view-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .card-query-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer {
+        flex-direction: column;
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background: #fff;
+      }
+
+      .report {
+        max-width: none;
+        min-height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .print-button {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button class="print-button" type="button" onclick="window.print()">Imprimir reporte</button>
+
+  <main class="report" aria-label="REPORTE-SCARLET STACK STUDIO">
+    <header class="top-band">
+      <div>
+        <p class="agency-kicker">Scarlet Stack Studio / No oficial</p>
+        <h1>REPORTE-SCARLET STACK STUDIO</h1>
+      </div>
+
+      <aside class="case-stamp" aria-label="Datos del expediente">
+        <strong>Ficha de referencia</strong>
+        <span>Código: SSS-74125474-9</span>
+        <span>Estado: Referencial</span>
+        <span>Emisión visual: 19/05/2026</span>
+      </aside>
+    </header>
+
+    <section class="content">
+      <aside class="profile-card" aria-label="Perfil de identidad">
+        <div class="photo-frame">
+          <img
+            src="assets/foto-persona.png"
+            alt="Fotografía referencial del ciudadano"
+          />
+        </div>
+        <h2 class="identity-name">Michael Axel<br />Collazos Delgado</h2>
+        <p class="identity-meta">
+          DNI: 74125474 - 9<br />
+          Sexo: Masculino<br />
+          Edad: 24 años
+        </p>
+        <span class="status-pill">Sin restricción</span>
+      </aside>
+
+      <div class="main-grid" data-view="resumen">
+        <nav class="view-switch" aria-label="Navegación del reporte">
+          <div>
+            <h2 class="view-switch-title">Vista del reporte</h2>
+            <p class="view-switch-note">Filtra la información por bloques para revisar el expediente sin recorrer una página interminable.</p>
+          </div>
+          <div class="view-actions">
+            <button class="view-button active" type="button" data-view-target="resumen" aria-pressed="true">Resumen</button>
+            <button class="view-button" type="button" data-view-target="familia" aria-pressed="false">Familia</button>
+            <button class="view-button" type="button" data-view-target="documentos" aria-pressed="false">Docs</button>
+            <button class="view-button" type="button" data-view-target="contacto" aria-pressed="false">Teléfonos</button>
+            <button class="view-button" type="button" data-view-target="bd" aria-pressed="false">BD</button>
+            <button class="view-button" type="button" data-view-target="todo" aria-pressed="false">Todo</button>
+          </div>
+        </nav>
+
+        <section class="section" data-view="resumen" aria-labelledby="identificacion-title">
+          <h2 id="identificacion-title" class="section-title">Identificación</h2>
+          <div class="data-grid">
+            <div class="field">
+              <span class="label">Nombres</span>
+              <span class="value">Michael Axel</span>
+            </div>
+            <div class="field">
+              <span class="label">Apellidos</span>
+              <span class="value">Collazos Delgado</span>
+            </div>
+            <div class="field">
+              <span class="label">Estatura</span>
+              <span class="value">175 cm</span>
+            </div>
+            <div class="field">
+              <span class="label">Estado civil</span>
+              <span class="value">Soltero</span>
+            </div>
+            <div class="field">
+              <span class="label">Grado de instrucción</span>
+              <span class="value">Primaria - 3er grado</span>
+            </div>
+            <div class="field">
+              <span class="label">Restricción</span>
+              <span class="value">Ninguna</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" data-view="resumen" aria-labelledby="documento-title">
+          <h2 id="documento-title" class="section-title">Documento</h2>
+          <div class="data-grid">
+            <div class="field">
+              <span class="label">Fecha de emisión</span>
+              <span class="value">19/10/2021</span>
+            </div>
+            <div class="field">
+              <span class="label">Fecha de caducidad</span>
+              <span class="value">21/03/2027</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Fecha de inscripción</span>
+              <span class="value">01/02/2010</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" data-view="resumen" aria-labelledby="nacimiento-title">
+          <h2 id="nacimiento-title" class="section-title">Nacimiento</h2>
+          <div class="data-grid">
+            <div class="field">
+              <span class="label">Fecha de nacimiento</span>
+              <span class="value">14/06/2001</span>
+            </div>
+            <div class="field">
+              <span class="label">Distrito</span>
+              <span class="value">Lima</span>
+            </div>
+            <div class="field">
+              <span class="label">Provincia</span>
+              <span class="value">Lima</span>
+            </div>
+            <div class="field">
+              <span class="label">Departamento</span>
+              <span class="value">Lima</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" data-view="resumen" aria-labelledby="direccion-title">
+          <h2 id="direccion-title" class="section-title">Dirección registrada</h2>
+          <div class="data-grid">
+            <div class="field">
+              <span class="label">Distrito</span>
+              <span class="value">San Juan de Lurigancho</span>
+            </div>
+            <div class="field">
+              <span class="label">Provincia / departamento</span>
+              <span class="value">Lima / Lima</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Dirección RENIEC</span>
+              <span class="value">Jr. Montreal Mz. A Lt. 8 Asoc. de Viv. Canada</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" data-view="resumen familia" aria-labelledby="extras-title">
+          <h2 id="extras-title" class="section-title">Extras</h2>
+          <div class="data-grid">
+            <div class="field">
+              <span class="label">Padre</span>
+              <span class="value">Collazos Curi Jose Edwin - 80285304</span>
+            </div>
+            <div class="field">
+              <span class="label">Madre</span>
+              <span class="value">Delgado Muñoz July Yolanda - 80287276</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Declarante</span>
+              <span class="value">No data - No data</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" data-view="familia" aria-labelledby="familia-title">
+          <h2 id="familia-title" class="section-title">Grupo familiar relacional</h2>
+          <p class="family-note">
+            Consolidado visual relacionado con la información enviada y el archivo fm.pdf. Las fotos se muestran
+            cuando existen en el PDF fuente; si no hay imagen verificable, se usa un marcador “sin foto”.
+          </p>
+          <div class="family-summary">
+            <article class="family-card primary">
+              <img class="family-photo" src="assets/fm-extracted/titular_74125474.png" alt="Foto del titular Michael Axel Collazos Delgado" />
+              <div class="family-info">
+                <span class="relationship">Titular</span>
+                <span class="family-name">Michael Axel Collazos Delgado</span>
+                <span class="family-meta">DNI: 74125474<br />Edad: 24</span>
+                <span class="source-chip">Datos enviados + ficha principal</span>
+              </div>
+            </article>
+
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/placeholder_80287276.png" alt="Marcador sin foto de July Yolanda Delgado Muñoz" />
+              <div class="family-info">
+                <span class="relationship">Madre</span>
+                <span class="family-name">July Yolanda Delgado Muñoz</span>
+                <span class="family-meta">DNI: 80287276<br />Edad: 48</span>
+                <span class="source-chip">Datos enviados</span>
+              </div>
+            </article>
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/80285304.png" alt="Foto de Jose Edwin Collazos Curi" />
+              <div class="family-info">
+                <span class="relationship">Padre</span>
+                <span class="family-name">Jose Edwin Collazos Curi</span>
+                <span class="family-meta">DNI: 80285304<br />Edad: 46</span>
+                <span class="source-chip">Datos enviados + fm.pdf</span>
+              </div>
+            </article>
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/70623098.png" alt="Foto de Nicolas Mijail Collazos Delgado" />
+              <div class="family-info">
+                <span class="relationship">Hermano</span>
+                <span class="family-name">Nicolas Mijail Collazos Delgado</span>
+                <span class="family-meta">DNI: 70623098<br />Edad: 19</span>
+                <span class="source-chip">Datos enviados + fm.pdf</span>
+              </div>
+            </article>
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/74125473.png" alt="Foto de Jhosef Anderson Collazos Delgado" />
+              <div class="family-info">
+                <span class="relationship">Hermano</span>
+                <span class="family-name">Jhosef Anderson Collazos Delgado</span>
+                <span class="family-meta">DNI: 74125473<br />Edad: 27</span>
+                <span class="source-chip">Datos enviados + fm.pdf</span>
+              </div>
+            </article>
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/placeholder_08000084.png" alt="Marcador sin foto de Elena" />
+              <div class="family-info">
+                <span class="relationship">Abuela</span>
+                <span class="family-name">Elena</span>
+                <span class="family-meta">DNI: 08000084<br />Edad: 103</span>
+                <span class="source-chip">Datos enviados</span>
+              </div>
+            </article>
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/placeholder_09114759.png" alt="Marcador sin foto de Julia" />
+              <div class="family-info">
+                <span class="relationship">Abuela</span>
+                <span class="family-name">Julia</span>
+                <span class="family-meta">DNI: 09114759<br />Edad: 66</span>
+                <span class="source-chip">Datos enviados</span>
+              </div>
+            </article>
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/placeholder_09233372.png" alt="Marcador sin foto de Jose" />
+              <div class="family-info">
+                <span class="relationship">Abuelo</span>
+                <span class="family-name">Jose</span>
+                <span class="family-meta">DNI: 09233372<br />Edad: 102</span>
+                <span class="source-chip">Datos enviados</span>
+              </div>
+            </article>
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/41675740.png" alt="Foto de Dayci Mary Collazos Curi" />
+              <div class="family-info">
+                <span class="relationship">Tía paterna</span>
+                <span class="family-name">Dayci Mary Collazos Curi</span>
+                <span class="family-meta">DNI: 41675740<br />Edad: 43</span>
+                <span class="source-chip">Datos enviados + fm.pdf</span>
+              </div>
+            </article>
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/73060502.png" alt="Foto de Brigite Collazos Curi" />
+              <div class="family-info">
+                <span class="relationship">Tía paterna</span>
+                <span class="family-name">Brigite Collazos Curi</span>
+                <span class="family-meta">DNI: 73060502<br />Edad: 31</span>
+                <span class="source-chip">Datos enviados + fm.pdf</span>
+              </div>
+            </article>
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/placeholder_08163151.png" alt="Marcador sin foto de John Henrey" />
+              <div class="family-info">
+                <span class="relationship">Tío materno</span>
+                <span class="family-name">John Henrey</span>
+                <span class="family-meta">DNI: 08163151<br />Edad: 51</span>
+                <span class="source-chip">Datos enviados</span>
+              </div>
+            </article>
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/placeholder_08164916.png" alt="Marcador sin foto de Marlene Veronika" />
+              <div class="family-info">
+                <span class="relationship">Tía materna</span>
+                <span class="family-name">Marlene Veronika</span>
+                <span class="family-meta">DNI: 08164916<br />Edad: 50</span>
+                <span class="source-chip">Datos enviados</span>
+              </div>
+            </article>
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/74019242.png" alt="Foto de Jared Alexandro Aguilar Collazos" />
+              <div class="family-info">
+                <span class="relationship">Primo paterno</span>
+                <span class="family-name">Jared Alexandro Aguilar Collazos</span>
+                <span class="family-meta">DNI: 74019242<br />Edad: 16</span>
+                <span class="source-chip">Datos enviados + fm.pdf</span>
+              </div>
+            </article>
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/77736970.png" alt="Foto de Adriano Lionel Aguilar Collazos" />
+              <div class="family-info">
+                <span class="relationship">Primo paterno</span>
+                <span class="family-name">Adriano Lionel Aguilar Collazos</span>
+                <span class="family-meta">DNI: 77736970<br />Edad: 13</span>
+                <span class="source-chip">Datos enviados + fm.pdf</span>
+              </div>
+            </article>
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/placeholder_71161341.png" alt="Marcador sin foto de Daniel Isaias" />
+              <div class="family-info">
+                <span class="relationship">Primo materno</span>
+                <span class="family-name">Daniel Isaias</span>
+                <span class="family-meta">DNI: 71161341<br />Edad: 18</span>
+                <span class="source-chip">Datos enviados</span>
+              </div>
+            </article>
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/placeholder_71161346.png" alt="Marcador sin foto de Samuel Isaias" />
+              <div class="family-info">
+                <span class="relationship">Primo materno</span>
+                <span class="family-name">Samuel Isaias</span>
+                <span class="family-meta">DNI: 71161346<br />Edad: 18</span>
+                <span class="source-chip">Datos enviados</span>
+              </div>
+            </article>
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/placeholder_71161351.png" alt="Marcador sin foto de Gabriel Isaias" />
+              <div class="family-info">
+                <span class="relationship">Primo materno</span>
+                <span class="family-name">Gabriel Isaias</span>
+                <span class="family-meta">DNI: 71161351<br />Edad: 18</span>
+                <span class="source-chip">Datos enviados</span>
+              </div>
+            </article>
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/placeholder_78807563.png" alt="Marcador sin foto de Ruth Samira" />
+              <div class="family-info">
+                <span class="relationship">Prima materno</span>
+                <span class="family-name">Ruth Samira</span>
+                <span class="family-meta">DNI: 78807563<br />Edad: 21</span>
+                <span class="source-chip">Datos enviados</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" data-view="familia" aria-labelledby="familia-pdf-title">
+          <h2 id="familia-pdf-title" class="section-title">Anexo observado en fm.pdf</h2>
+          <p class="family-note">
+            Estos registros aparecen en el PDF fuente y se muestran como referencia adicional del árbol familiar.
+          </p>
+          <div class="family-summary">
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/placeholder_08819335.png" alt="Marcador sin foto de Jose Teodolfo Collazos Castro" />
+              <div class="family-info">
+                <span class="relationship">Abuelo paterna</span>
+                <span class="family-name">Jose Teodolfo Collazos Castro</span>
+                <span class="family-meta">DNI: 08819335<br />Edad: 71</span>
+                <span class="source-chip">Solo fm.pdf</span>
+              </div>
+            </article>
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/placeholder_08823967.png" alt="Marcador sin foto de Julia Mercedes Curi Santillan" />
+              <div class="family-info">
+                <span class="relationship">Abuela paterna</span>
+                <span class="family-name">Julia Mercedes Curi Santillan</span>
+                <span class="family-meta">DNI: 08823967<br />Edad: 72</span>
+                <span class="source-chip">Solo fm.pdf</span>
+              </div>
+            </article>
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/70347464.png" alt="Foto de Jose Carlos Collazos Giraldo" />
+              <div class="family-info">
+                <span class="relationship">Tío paterna</span>
+                <span class="family-name">Jose Carlos Collazos Giraldo</span>
+                <span class="family-meta">DNI: 70347464<br />Edad: 28</span>
+                <span class="source-chip">Solo fm.pdf</span>
+              </div>
+            </article>
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/74004212.png" alt="Foto de Kiara Nataniel Collazos Giraldo" />
+              <div class="family-info">
+                <span class="relationship">Tía paterna</span>
+                <span class="family-name">Kiara Nataniel Collazos Giraldo</span>
+                <span class="family-meta">DNI: 74004212<br />Edad: 16</span>
+                <span class="source-chip">Solo fm.pdf</span>
+              </div>
+            </article>
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/79886465.png" alt="Foto de Ingrid Aracely Collazos Quispe" />
+              <div class="family-info">
+                <span class="relationship">Prima paterna</span>
+                <span class="family-name">Ingrid Aracely Collazos Quispe</span>
+                <span class="family-meta">DNI: 79886465<br />Edad: 9</span>
+                <span class="source-chip">Solo fm.pdf</span>
+              </div>
+            </article>
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/79886476.png" alt="Foto de Cielo Katalina Collazos Quispe" />
+              <div class="family-info">
+                <span class="relationship">Prima paterna</span>
+                <span class="family-name">Cielo Katalina Collazos Quispe</span>
+                <span class="family-meta">DNI: 79886476<br />Edad: 9</span>
+                <span class="source-chip">Solo fm.pdf</span>
+              </div>
+            </article>
+            <article class="family-card">
+              <img class="family-photo" src="assets/fm-extracted/92588764.png" alt="Foto de Morgan Yanay Diaz Collazos" />
+              <div class="family-info">
+                <span class="relationship">Prima paterna</span>
+                <span class="family-name">Morgan Yanay Diaz Collazos</span>
+                <span class="family-meta">DNI: 92588764<br />Edad: 4</span>
+                <span class="source-chip">Solo fm.pdf</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" data-view="documentos" aria-labelledby="documentos-title">
+          <h2 id="documentos-title" class="section-title">Documentos adjuntos</h2>
+          <p class="family-note">
+            Pestañas de consulta para revisar cada PDF como imagen de alta legibilidad, con acceso directo al archivo original.
+          </p>
+
+          <div class="document-tabs">
+            <input type="radio" name="document-tab" id="tab-aj" checked />
+            <input type="radio" name="document-tab" id="tab-ap" />
+            <input type="radio" name="document-tab" id="tab-apl" />
+            <input type="radio" name="document-tab" id="tab-c4" />
+
+            <div class="tab-controls" role="tablist" aria-label="Documentos PDF">
+              <label for="tab-aj" role="tab">AJ</label>
+              <label for="tab-ap" role="tab">AP</label>
+              <label for="tab-apl" role="tab">APL</label>
+              <label for="tab-c4" role="tab">C4</label>
+            </div>
+
+            <div class="tab-panels">
+              <article class="tab-panel" id="panel-aj">
+                <div class="tab-panel-header">
+                  <div>
+                    <h3 class="tab-panel-title">AJ.pdf</h3>
+                    <p class="tab-panel-meta">
+                      Documento adjunto renderizado como vista previa. El PDF no contiene texto seleccionable,
+                      por eso se muestra la página completa como imagen.
+                    </p>
+                  </div>
+                  <a class="document-link" href="aj.pdf" target="_blank" rel="noopener">Abrir PDF</a>
+                </div>
+                <img class="document-preview" src="assets/pdf-previews/aj.png" alt="Vista previa del documento AJ" />
+              </article>
+
+              <article class="tab-panel" id="panel-ap">
+                <div class="tab-panel-header">
+                  <div>
+                    <h3 class="tab-panel-title">AP.pdf</h3>
+                    <p class="tab-panel-meta">
+                      Documento adjunto renderizado como vista previa. Úsalo para consultar la información sin salir del reporte.
+                    </p>
+                  </div>
+                  <a class="document-link" href="ap.pdf" target="_blank" rel="noopener">Abrir PDF</a>
+                </div>
+                <img class="document-preview" src="assets/pdf-previews/ap.png" alt="Vista previa del documento AP" />
+              </article>
+
+              <article class="tab-panel" id="panel-apl">
+                <div class="tab-panel-header">
+                  <div>
+                    <h3 class="tab-panel-title">APL.pdf</h3>
+                    <p class="tab-panel-meta">
+                      Documento adjunto renderizado en una pestaña propia para mantener la información separada y clara.
+                    </p>
+                  </div>
+                  <a class="document-link" href="apl.pdf" target="_blank" rel="noopener">Abrir PDF</a>
+                </div>
+                <img class="document-preview" src="assets/pdf-previews/apl.png" alt="Vista previa del documento APL" />
+              </article>
+
+              <article class="tab-panel" id="panel-c4">
+                <div class="tab-panel-header">
+                  <div>
+                    <h3 class="tab-panel-title">C4.pdf</h3>
+                    <p class="tab-panel-meta">
+                      Documento adjunto renderizado como imagen para lectura rápida dentro del reporte Scarlet Stack Studio.
+                    </p>
+                  </div>
+                  <a class="document-link" href="C4.pdf" target="_blank" rel="noopener">Abrir PDF</a>
+                </div>
+                <img class="document-preview" src="assets/pdf-previews/C4.png" alt="Vista previa del documento C4" />
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" data-view="bd" aria-labelledby="cards-title">
+          <h2 id="cards-title" class="section-title">Consulta BD - Cards/Visa</h2>
+          <p class="family-note">
+            Datos financieros presentados en formato seguro: número de tarjeta enmascarado, vencimiento visible
+            y CVV omitido por seguridad.
+          </p>
+
+          <div class="card-query-grid">
+            <article class="payment-card">
+              <span class="card-label">Visa / Registro 01</span>
+              <span class="card-number">4168 55•• •••• 5544</span>
+              <span class="card-meta">Vence: 03/2027<br />CVV: omitido</span>
+            </article>
+            <article class="payment-card">
+              <span class="card-label">Visa / Registro 02</span>
+              <span class="card-number">4168 55•• •••• 7161</span>
+              <span class="card-meta">Vence: 05/2032<br />CVV: omitido</span>
+            </article>
+            <article class="payment-card">
+              <span class="card-label">Visa / Registro 03</span>
+              <span class="card-number">4168 55•• •••• 6615</span>
+              <span class="card-meta">Vence: 07/2028<br />CVV: omitido</span>
+            </article>
+            <article class="payment-card">
+              <span class="card-label">Visa / Registro 04</span>
+              <span class="card-number">4168 55•• •••• 3574</span>
+              <span class="card-meta">Vence: 06/2033<br />CVV: omitido</span>
+            </article>
+            <article class="payment-card">
+              <span class="card-label">Visa / Registro 05</span>
+              <span class="card-number">4168 55•• •••• 5657</span>
+              <span class="card-meta">Vence: 06/2030<br />CVV: omitido</span>
+            </article>
+            <article class="payment-card">
+              <span class="card-label">Visa / Registro 06</span>
+              <span class="card-number">4168 55•• •••• 5678</span>
+              <span class="card-meta">Vence: 04/2032<br />CVV: omitido</span>
+            </article>
+            <article class="payment-card">
+              <span class="card-label">Visa / Registro 07</span>
+              <span class="card-number">4168 55•• •••• 6846</span>
+              <span class="card-meta">Vence: 11/2033<br />CVV: omitido</span>
+            </article>
+            <article class="payment-card">
+              <span class="card-label">Visa / Registro 08</span>
+              <span class="card-number">4168 55•• •••• 8058</span>
+              <span class="card-meta">Vence: 11/2031<br />CVV: omitido</span>
+            </article>
+            <article class="payment-card">
+              <span class="card-label">Visa / Registro 09</span>
+              <span class="card-number">4168 55•• •••• 8614</span>
+              <span class="card-meta">Vence: 11/2033<br />CVV: omitido</span>
+            </article>
+            <article class="payment-card">
+              <span class="card-label">Visa / Registro 10</span>
+              <span class="card-number">4168 55•• •••• 1032</span>
+              <span class="card-meta">Vence: 07/2031<br />CVV: omitido</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" data-view="familia contacto" aria-labelledby="padre-title">
+          <h2 id="padre-title" class="section-title">Datos y números del padre</h2>
+          <div class="data-grid">
+            <div class="field">
+              <span class="label">DNI</span>
+              <span class="value">80285304</span>
+            </div>
+            <div class="field">
+              <span class="label">Edad</span>
+              <span class="value">46 años</span>
+            </div>
+            <div class="field">
+              <span class="label">Nombres</span>
+              <span class="value">Jose Edwin</span>
+            </div>
+            <div class="field">
+              <span class="label">Apellidos</span>
+              <span class="value">Collazos Curi</span>
+            </div>
+            <div class="field">
+              <span class="label">Sexo</span>
+              <span class="value">Masculino</span>
+            </div>
+            <div class="field">
+              <span class="label">Relación / verificación</span>
+              <span class="value">Padre / Alto</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">934316320</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">SEDAPAL / 202512</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">SEDAPAL</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">3095597</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">MOVISTAR / 202405</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">TELEFONICA DEL PERU S.A.A.</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">907647942</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">ENTEL / 202311</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">ENTEL PERU S.A.</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">934316320</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">ENTEL / 202307</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">ENTEL PERU S.A.</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">958080696</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">CLARO / 202206</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">AMERICA MOVIL PERU S.A.C.</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">963298232</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">CLARO / 202206</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">AMERICA MOVIL PERU S.A.C.</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">934316320</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">MOVISTAR / 202203</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">TELEFONICA DEL PERU S.A.A.</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">947477945</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">MOVISTAR / 202111</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">TELEFONICA DEL PERU S.A.A.</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">934316320</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">UNKNOWN / 202012</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">UNKNOWN</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">946564066</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">UNKNOWN / 202012</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">UNKNOWN</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">947477945</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">UNKNOWN / 202012</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">UNKNOWN</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" data-view="familia contacto" aria-labelledby="madre-title">
+          <h2 id="madre-title" class="section-title">Datos y números de la madre</h2>
+          <div class="data-grid">
+            <div class="field">
+              <span class="label">DNI</span>
+              <span class="value">80287276</span>
+            </div>
+            <div class="field">
+              <span class="label">Edad</span>
+              <span class="value">48 años</span>
+            </div>
+            <div class="field">
+              <span class="label">Nombres</span>
+              <span class="value">July Yolanda</span>
+            </div>
+            <div class="field">
+              <span class="label">Apellidos</span>
+              <span class="value">Delgado Muñoz</span>
+            </div>
+            <div class="field">
+              <span class="label">Sexo</span>
+              <span class="value">Femenino</span>
+            </div>
+            <div class="field">
+              <span class="label">Relación / verificación</span>
+              <span class="value">Madre / Alto</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">924391850</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">CLARO / 202605</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">AMERICA MOVIL PERU S.A.C.</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">924391850</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">SUNAT / 202605</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">SUNAT</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">924391850</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">SEDAPAL / 202512</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">SEDAPAL</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">3888626</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">CLARO / 202508</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">AMERICA MOVIL PERU S.A.C.</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">972047152</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">SUNAT / 202310</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">SUNAT</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">924391850</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">UNKNOWN / 202012</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">UNKNOWN</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">981205474</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">UNKNOWN / 202012</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">UNKNOWN</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">997369551</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">UNKNOWN / 202012</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">UNKNOWN</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" data-view="contacto" aria-labelledby="telefonos-title">
+          <h2 id="telefonos-title" class="section-title">Números de teléfono del titular</h2>
+          <div class="data-grid">
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">969910283</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">SUNAT / 202605</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">SUNAT</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">969910283</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">MOVISTAR / 202312</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">TELEFONICA DEL PERU S.A.A.</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">938222456</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">MOVISTAR / 202304</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">TELEFONICA DEL PERU S.A.A.</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">969910283</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">ENTEL / 202210</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">ENTEL PERU S.A.</span>
+            </div>
+
+            <div class="field">
+              <span class="label">Teléfono</span>
+              <span class="value">924097077</span>
+            </div>
+            <div class="field">
+              <span class="label">Operador / periodo</span>
+              <span class="value">ENTEL / 202206</span>
+            </div>
+            <div class="field wide">
+              <span class="label">Empresa</span>
+              <span class="value">ENTEL PERU S.A.</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Plantilla HTML autónoma para fines demostrativos.</span>
+      <span>Clasificación: REFERENCIAL / NO OFICIAL</span>
+    </footer>
+  </main>
+
+  <script>
+    const reportGrid = document.querySelector(".main-grid");
+    const viewButtons = document.querySelectorAll(".view-button");
+
+    viewButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const nextView = button.dataset.viewTarget || "resumen";
+        reportGrid.dataset.view = nextView;
+
+        viewButtons.forEach((item) => {
+          const isActive = item === button;
+          item.classList.toggle("active", isActive);
+          item.setAttribute("aria-pressed", String(isActive));
+        });
+
+        reportGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  </script>
+</body>
+</html>
